@@ -26,10 +26,10 @@
 - [x] Modo de visualização prévia (preview)
 - [x] Proteção contra sobrescrita
 - [x] Testes funcionais da geração de conteúdo
-- [ ] Controle persistente de publicações
-- [ ] Aprovação humana pelo terminal
-- [ ] Revogação de aprovação
-- [ ] Verificação de integridade SHA-256
+- [x] Controle persistente de publicações
+- [x] Aprovação humana pelo terminal
+- [x] Revogação de aprovação
+- [x] Verificação de integridade SHA-256
 - [ ] Interface CLI centralizada
 - [ ] Automação com PowerShell
 - [ ] Implementação de logs

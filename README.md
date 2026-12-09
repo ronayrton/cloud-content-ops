@@ -35,6 +35,39 @@ flowchart TD
     F --> G[LinkedIn]
 ```
 
+## Funcionalidades
+
+### Implementadas
+
+- Leitura dinâmica dos laboratórios AWS.
+- Validação de dados estruturados em JSON.
+- Geração automática de conteúdo baseada em templates.
+- Visualização prévia de publicações.
+- Armazenamento de rascunhos em Markdown.
+- Proteção contra sobrescrita de conteúdo.
+- Aprovação humana (Human-in-the-Loop).
+- Gerenciamento persistente de estados.
+- Verificação de integridade com SHA-256.
+- Revogação de aprovação.
+- Interface de linha de comando (CLI).
+
+### Em desenvolvimento
+
+- Interface CLI centralizada.
+- Automação com PowerShell.
+- Sistema de logs.
+- Testes automatizados.
+- Modo de simulação (Dry Run).
+
+### Planejadas
+
+- Integração contínua com GitHub Actions.
+- Integração com Buffer API.
+- Agendamento de publicações no LinkedIn.
+- Prevenção de publicações duplicadas.
+- Dashboard operacional.
+- Geração padronizada de artes.
+
 ## Stack tecnológica
 
 | Tecnologia | Finalidade |

@@ -33,3 +33,7 @@ Desktop.ini
 
 # Local configuration
 config/local.json
+
+# Local publication state
+data/publications.json
+data/publications.json.tmp
