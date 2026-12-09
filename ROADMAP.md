@@ -1,0 +1,7 @@
+- [x] Definição do modelo de dados JSON
+- [x] Registro do Day 01
+- [X] Script de coleta de informações
+- [X] Script de preparação de conteúdo
+- [X] Validação dos dados
+- [X] Implementação de logs
+- [X] Modo de simulação

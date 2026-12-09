@@ -1,0 +1,9 @@
+Estamos adotando a convenção Conventional Commits, que ajuda a organizar o histórico profissionalmente.
+Prefixo	Finalidade
+chore	Configurações e manutenção
+feat	Nova funcionalidade
+fix	Correção de problema
+docs	Documentação
+test	Testes
+refactor	Refatoração
+ci	Integração contínua
