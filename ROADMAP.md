@@ -5,3 +5,5 @@
 - [X] Validação dos dados
 - [X] Implementação de logs
 - [X] Modo de simulação
+- [x] Documentação da jornada de desenvolvimento
+- [x] Padronização do template de aulas

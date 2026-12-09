@@ -62,6 +62,15 @@ O primeiro caso de uso será a iniciativa [100 Days of Cloud (AWS)](https://gith
 
 Acompanhe a evolução do projeto em [ROADMAP.md](ROADMAP.md).
 
+## Jornada de desenvolvimento
+
+O desenvolvimento do CloudContentOps é documentado
+de forma incremental, registrando implementações,
+decisões técnicas, testes, dificuldades e aprendizados.
+
+Acompanhe a [Jornada de Desenvolvimento](docs/journey/README.md)
+para conhecer todo o processo de construção da solução.
+
 ## Status
 
 Projeto em desenvolvimento incremental. As funcionalidades descritas representam o escopo planejado e serão implementadas e validadas ao longo das próximas etapas.
