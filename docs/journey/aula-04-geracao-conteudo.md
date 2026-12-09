@@ -1,113 +1,211 @@
-# Aula 04 — Geração Automática de Conteúdo
+# Aula 04 — Geração automática de conteúdo
 
-## Status
+| Informação | Detalhes |
+|---|---|
+| Projeto | CloudContentOps |
+| Fase | Automação local |
+| Status | Concluída |
+| Data de conclusão | 09/12/2026 |
+| Tecnologias | Python, JSON, PowerShell e Git |
+| Dependências externas | Nenhuma |
 
-Implementação proposta — aguardando confirmação dos testes.
+## 1. Objetivo
 
-## Objetivo
+Implementar um mecanismo automatizado de geração de conteúdo para o LinkedIn, utilizando os dados estruturados dos laboratórios do projeto 100 Days of Cloud AWS.
 
-Transformar os dados estruturados dos laboratórios AWS em rascunhos de publicações para o LinkedIn.
+## 2. Contexto
 
-## Arquitetura
+A documentação dos laboratórios é mantida em um repositório independente. O CloudContentOps consome essas informações, valida os dados e gera publicações padronizadas, reduzindo o trabalho manual e mantendo a consistência do conteúdo.
+
+## 3. Arquitetura
 
 ```mermaid
 flowchart TD
-    A[lab.json] --> B[Lab Reader]
-    B --> C[Validator]
-    C --> D{Dados válidos?}
-    D -->|Não| E[Mensagem de erro]
-    D -->|Sim| F[Content Generator]
-    G[LinkedIn Template] --> F
-    F --> H[Rascunho]
-    H --> I[Revisão humana]
+    A[Repositorio AWS - lab.json] --> B[lab_reader.py]
+    B --> C[validator.py]
+    C --> D{Dados validos?}
+    D -->|Nao| E[Interromper execucao]
+    D -->|Sim| F[content_generator.py]
+    G[linkedin_post.txt] --> F
+    F --> H{Modo preview?}
+    H -->|Sim| I[Exibir no terminal]
+    H -->|Nao| J[Salvar rascunho]
+    J --> K[Aguardar revisao humana]
 ```
 
-## Componentes
+## 4. Funcionalidades implementadas
+
+- Leitura dinâmica dos 100 laboratórios.
+- Recebimento de argumentos pela linha de comando.
+- Validação dos campos obrigatórios.
+- Validação da versão do schema JSON.
+- Verificação do status de conclusão do laboratório.
+- Geração de conteúdo baseada em templates.
+- Formatação automática de competências e hashtags.
+- Visualização prévia sem gravação de arquivos.
+- Armazenamento de rascunhos em Markdown.
+- Proteção contra sobrescrita.
+- Tratamento de erros e códigos de saída.
+
+## 5. Arquivos implementados
 
 | Arquivo | Responsabilidade |
 |---|---|
-| lab_reader.py | Localizar e carregar laboratórios |
-| validator.py | Validar os dados obrigatórios |
-| content_generator.py | Processar dados e gerar conteúdo |
-| linkedin_post.txt | Template de publicação |
-| drafts/ | Armazenar os rascunhos |
+| `src/lab_reader.py` | Leitura dinâmica dos laboratórios |
+| `src/validator.py` | Validação dos dados |
+| `src/content_generator.py` | Geração e armazenamento do conteúdo |
+| `templates/linkedin_post.txt` | Modelo reutilizável de publicação |
+| `drafts/day-001.md` | Primeiro rascunho gerado |
 
-## Código-fonte
+## 6. Decisões técnicas
 
-- [Lab Reader](../../src/lab_reader.py)
-- [Validator](../../src/validator.py)
-- [Content Generator](../../src/content_generator.py)
-- [LinkedIn Template](../../templates/linkedin_post.txt)
+### Arquitetura modular
 
-## Funcionalidades propostas
+As responsabilidades foram separadas em módulos independentes, facilitando manutenção, reutilização e testes.
 
-- Leitura dinâmica dos 100 desafios.
-- Recebimento de parâmetros pelo terminal.
-- Validação de campos obrigatórios.
-- Validação do status do laboratório.
-- Geração de conteúdo baseada em templates.
-- Modo de visualização.
-- Armazenamento de rascunhos.
-- Proteção contra sobrescrita.
-- Tratamento de exceções.
+### Template-based Generation
 
-## Decisões técnicas
+A geração de conteúdo utiliza um template externo, permitindo alterações no formato das publicações sem modificar a lógica principal.
 
-A geração de conteúdo utiliza templates dinâmicos e bibliotecas nativas do Python.
+### Proteção contra sobrescrita
 
-Essa abordagem foi escolhida para reduzir custos, evitar dependências externas e manter a solução previsível.
+Foi utilizado o modo de abertura exclusiva `x` do Python, evitando a substituição acidental de rascunhos existentes.
 
-A integração com inteligência artificial poderá ser adicionada posteriormente como funcionalidade opcional.
+### Preview Mode
 
-## Plano de testes
+O parâmetro `--preview` permite visualizar o conteúdo sem criar arquivos.
 
-| Teste | Resultado esperado | Status |
-|---|---|---|
-| Consultar Day 01 | Dados exibidos | Pendente |
-| Consultar laboratório inexistente | Erro tratado | Pendente |
-| Consultar Day 101 | Número rejeitado | Pendente |
-| Gerar preview | Conteúdo exibido sem salvar | Pendente |
-| Gerar rascunho | Arquivo criado | Pendente |
-| Gerar novamente | Sobrescrita impedida | Pendente |
+### Data Contract
 
-## Comandos
+A estrutura JSON estabelece um contrato de dados entre o repositório de laboratórios AWS e o CloudContentOps.
+
+## 7. Comandos utilizados
+
+### Consultar laboratório
 
 ```powershell
 python src/lab_reader.py --day 1
+```
 
-python src/lab_reader.py --day 100
+### Consultar ajuda
 
-python src/lab_reader.py --day 101
+```powershell
+python src/lab_reader.py --help
+```
 
+### Visualizar publicação
+
+```powershell
 python src/content_generator.py --day 1 --preview
+```
 
+### Gerar rascunho
+
+```powershell
 python src/content_generator.py --day 1
 ```
 
-## Conhecimentos aplicados
+### Verificar código de saída
 
-- Arquitetura modular.
-- Separação de responsabilidades.
-- Argparse.
-- Manipulação de strings.
-- Templates dinâmicos.
-- Validação de dados.
-- Tratamento de exceções.
-- Manipulação segura de arquivos.
-- Códigos de saída.
+```powershell
+$LASTEXITCODE
+```
 
-## Limitações
+## 8. Testes e validações
 
-- Aprovação persistente ainda não implementada.
+### Leitor JSON
+
+| Teste | Resultado |
+|---|---|
+| Laboratório existente | Aprovado |
+| Laboratório inexistente | Aprovado |
+| Dia inválido | Aprovado |
+| Menu de ajuda | Aprovado |
+
+### Validador
+
+| Teste | Resultado |
+|---|---|
+| Laboratório válido | Aprovado |
+| Laboratório não concluído | Aprovado |
+| Dia inválido | Aprovado |
+| Objetivo vazio | Aprovado |
+| Lista de competências vazia | Aprovado |
+
+### Gerador de conteúdo
+
+| Teste | Resultado |
+|---|---|
+| Geração de preview | Aprovado |
+| Preview sem gravação | Aprovado |
+| Criação do rascunho | Aprovado |
+| Conferência do conteúdo | Aprovado |
+| Proteção contra sobrescrita | Aprovado |
+| Laboratório inexistente | Aprovado |
+| Dia inválido | Aprovado |
+| Código de saída de erro | Aprovado |
+
+## 9. Troubleshooting
+
+### Incidente 01 — Alterações locais impedindo sincronização
+
+**Problema:** execução do `git pull --rebase` bloqueada por alterações não versionadas no ROADMAP.md.
+
+**Diagnóstico:** existência de modificações locais pendentes.
+
+**Solução:** versionamento das alterações e sincronização do repositório.
+
+**Aprendizado:** verificar o estado do repositório antes de iniciar uma nova etapa.
+
+### Incidente 02 — Componentes não implementados
+
+**Problema:** tentativa de executar o gerador de conteúdo resultou em erro de arquivo inexistente.
+
+**Diagnóstico:** a documentação da Aula 04 havia sido iniciada, mas os componentes ainda não estavam implementados.
+
+**Solução:** recuperação da implementação por etapas, verificando os arquivos existentes e executando testes funcionais.
+
+**Melhoria de processo:** adoção da Definition of Done como critério obrigatório de conclusão das próximas aulas.
+
+## 10. Segurança e boas práticas
+
+- Nenhuma credencial necessária para geração local.
+- Separação entre dados e lógica de processamento.
+- Validação antes da geração de conteúdo.
+- Proteção contra sobrescrita de rascunhos.
+- Revisão humana antes de futuras publicações.
+- Nenhuma publicação automática realizada.
+
+## 11. Competências desenvolvidas
+
+- Python CLI
+- Argument Parsing
+- JSON Data Validation
+- Modular Architecture
+- Template-based Generation
+- File Handling
+- Error Handling
+- Exit Codes
+- Troubleshooting
+- Git Workflow
+- Technical Documentation
+
+## 12. Limitações atuais
+
+- Dependência dos repositórios locais.
+- Ausência de testes automatizados.
+- Ausência de logs persistentes.
+- Ausência de controle persistente de aprovação.
 - Integração com Buffer ainda não implementada.
-- Identificação automática do próximo desafio pendente.
-- Logs estruturados pendentes.
-- Testes automatizados pendentes.
 
-## Próxima etapa
+## 13. Resultado
 
-Implementar o fluxo de aprovação humana e o controle do ciclo de vida das publicações.
+O CloudContentOps tornou-se capaz de consumir, validar e transformar os dados dos laboratórios AWS em rascunhos de publicações padronizadas para o LinkedIn.
 
----
+O primeiro rascunho foi gerado e validado com sucesso.
 
-[Voltar para a jornada](README.md)
+## 14. Próxima etapa
+
+Aula 05 — Sistema de aprovação e controle de publicações.
+
+Implementar um fluxo de aprovação humana, persistência de estados e verificação de integridade do conteúdo.

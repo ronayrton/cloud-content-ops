@@ -1,0 +1,27 @@
+☁️ 100 Days of Cloud ({provider}) | Day {day:02d}/{total_days}
+
+Prática constante, conhecimento consolidado.
+
+Desafio: {title}
+
+O laboratório de hoje foi relacionado ao {service}.
+
+🎯 Objetivo
+
+{objective}
+
+🛠️ Ferramenta utilizada: {method}
+
+📚 Conhecimentos reforçados:
+
+{skills}
+
+💡 Aprendizado
+
+{learning}
+
+Conhecer os serviços é importante, mas a prática contínua é fundamental para desenvolver familiaridade, precisão e segurança na sua utilização.
+
+Day {day:02d}/{total_days} concluído! 🚀
+
+{hashtags}

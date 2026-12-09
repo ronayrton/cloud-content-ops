@@ -9,12 +9,13 @@ O desenvolvimento segue uma abordagem incremental, com implementação manual, t
 ## Aulas e etapas
 
 | Aula | Tema | Status |
-|---|---|---|
+| --- | --- | --- |
 | 01 | [Preparação do ambiente](aula-01-preparacao.md) | Concluída |
 | 02 | [Fundação do projeto](aula-02-fundacao.md) | Concluída |
 | 03 | [Modelo de dados e integração JSON](aula-03-integracao-json.md) | Concluída |
-| 04 | [Geração automática de conteúdo](aula-04-geracao-conteudo.md) | Aguardando validação |
-| 05 | Aprovação e controle de publicações | Planejada |
+| 04 | [Geração automática de conteúdo](aula-04-geracao-conteudo.md) | Concluída |
+| 05 | Sistema de aprovação e controle de publicações | Próxima aula |
+| 06 | Interface CLI e automação PowerShell | Planejada |
 
 ## Metodologia
 
